@@ -292,5 +292,5 @@ io.on('connection', (socket) => {
 
 initStore()
   .then(() => initDictionary())
-  .then(() => server.listen(PORT, '127.0.0.1', () => console.log(`[scrabble] listening on :${PORT}`)))
+  .then(() => server.listen(PORT, process.env.HOST || '127.0.0.1', () => console.log(`[scrabble] listening on ${process.env.HOST || '127.0.0.1'}:${PORT}`)))
   .catch((err) => { console.error('Failed to start:', err); process.exit(1); });
