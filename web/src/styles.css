@@ -1,0 +1,157 @@
+/* ============================================================
+   Tile & Co. — a 1950s parlor-game aesthetic.
+   Walnut table, aged-ivory tiles, brick & rose premium squares.
+   ============================================================ */
+:root {
+  /* table & surfaces */
+  --felt-1: #1c2b21;       /* deep card-table green */
+  --felt-2: #14201a;
+  --walnut: #4a2f1c;
+  --walnut-lite: #6b4226;
+  --brass: #c9a24b;
+  --brass-dim: #9c7b34;
+
+  /* tiles */
+  --ivory: #efe3c6;
+  --ivory-shade: #d9c8a1;
+  --ink: #2a1a0f;
+
+  /* board */
+  --board-base: #c9b487;   /* aged cream cell */
+  --board-line: #a08a5e;
+  --board-frame: #3a2516;
+
+  /* premium squares (period palette) */
+  --tw: #9c3324;           /* triple word — brick red */
+  --dw: #d68a78;           /* double word — dusty rose */
+  --tl: #2f6377;           /* triple letter — teal blue */
+  --dl: #8db8c4;           /* double letter — pale blue */
+
+  --paper: #f6efdc;
+  --shadow: rgba(0, 0, 0, .45);
+
+  --display: 'Ultra', 'Domine', Georgia, serif;
+  --serif: 'Domine', Georgia, 'Times New Roman', serif;
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;          /* no long-press menu on Android/iOS */
+  -webkit-user-select: none;            /* stop tile/board text from selecting */
+  user-select: none;
+}
+/* text fields still need selection + an editing caret */
+input, textarea { -webkit-user-select: text; user-select: text; }
+
+html, body, #app { height: 100%; margin: 0; }
+
+body {
+  font-family: var(--serif);
+  color: var(--paper);
+  background:
+    radial-gradient(120% 120% at 50% 0%, rgba(255, 240, 200, .06), transparent 55%),
+    radial-gradient(140% 100% at 50% 120%, #0c130f, transparent 60%),
+    linear-gradient(160deg, var(--felt-1), var(--felt-2));
+  background-attachment: fixed;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* faint canvas weave so the felt reads as cloth, not flat colour */
+body::before {
+  content: '';
+  position: fixed; inset: 0; z-index: 0; pointer-events: none;
+  background-image:
+    repeating-linear-gradient(0deg, rgba(0,0,0,.05) 0 1px, transparent 1px 3px),
+    repeating-linear-gradient(90deg, rgba(0,0,0,.05) 0 1px, transparent 1px 3px);
+  opacity: .5;
+  mix-blend-mode: multiply;
+}
+
+#app { position: relative; z-index: 1; }
+
+h1, h2, h3 { margin: 0; font-weight: 400; }
+
+button {
+  font-family: var(--serif);
+  cursor: pointer;
+  border: none;
+}
+
+/* ---- Wordmark ---- */
+.wordmark {
+  font-family: var(--display);
+  letter-spacing: .5px;
+  line-height: .9;
+  color: var(--brass);
+  text-shadow: 0 2px 0 #2c1c0f, 0 4px 10px rgba(0,0,0,.5);
+}
+
+/* ---- Brass / plate buttons ---- */
+.btn {
+  font-family: var(--display);
+  font-size: 1rem;
+  letter-spacing: .5px;
+  padding: .85rem 1.4rem;
+  border-radius: 10px;
+  color: #241405;
+  background: linear-gradient(180deg, #e7c46e, var(--brass) 55%, var(--brass-dim));
+  box-shadow: 0 3px 0 #6e5320, 0 8px 18px rgba(0,0,0,.4), inset 0 1px 0 rgba(255,255,255,.5);
+  transition: transform .08s ease, box-shadow .08s ease, filter .15s ease;
+}
+.btn:active { transform: translateY(3px); box-shadow: 0 1px 0 #6e5320, 0 4px 10px rgba(0,0,0,.4); }
+.btn:disabled { filter: grayscale(.6) brightness(.8); cursor: not-allowed; }
+.btn.ghost {
+  background: transparent;
+  color: var(--brass);
+  border: 1.5px solid var(--brass-dim);
+  box-shadow: none;
+}
+.btn.ghost:active { transform: translateY(2px); }
+.btn.danger { background: linear-gradient(180deg, #d98b78, var(--tw)); color: #f6efdc; box-shadow: 0 3px 0 #5e1c14, 0 8px 18px rgba(0,0,0,.4); }
+
+/* ---- The tile: the signature object ---- */
+.tile {
+  position: relative;
+  display: grid;
+  place-items: center;
+  font-family: var(--serif);
+  font-weight: 700;
+  color: var(--ink);
+  background: linear-gradient(150deg, #f7ecd2 0%, var(--ivory) 45%, var(--ivory-shade) 100%);
+  border-radius: 14%;
+  box-shadow:
+    inset 0 2px 1px rgba(255,255,255,.7),
+    inset 0 -3px 3px rgba(120,90,40,.35),
+    0 3px 4px var(--shadow);
+  user-select: none;
+  line-height: 1;
+}
+.tile .pt {
+  position: absolute;
+  right: 8%; bottom: 4%;
+  font-size: .34em;
+  font-weight: 600;
+  opacity: .85;
+}
+.tile.blank { color: #9a8a6a; }
+.tile.lift { box-shadow: 0 14px 24px rgba(0,0,0,.5); filter: brightness(1.04); }
+
+/* utility */
+.row { display: flex; align-items: center; gap: .6rem; }
+.col { display: flex; flex-direction: column; }
+.muted { opacity: .7; }
+.center { text-align: center; }
+.pill {
+  font-family: var(--display); font-size: .7rem; letter-spacing: 1px;
+  padding: .2rem .55rem; border-radius: 999px;
+  background: rgba(0,0,0,.25); border: 1px solid rgba(201,162,75,.4); color: var(--brass);
+}
+
+@keyframes drop-in {
+  0% { transform: translateY(-18px) scale(1.15) rotate(-4deg); opacity: 0; }
+  70% { transform: translateY(2px) scale(.98); }
+  100% { transform: none; opacity: 1; }
+}
+@keyframes fade-up { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }

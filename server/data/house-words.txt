@@ -1,0 +1,3 @@
+# Words this household accepts, beyond the built-in lexicon.
+# One per line, added from the game whenever you overrule the dictionary.
+# Read at startup and updated live — no rebuild needed.

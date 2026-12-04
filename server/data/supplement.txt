@@ -1,0 +1,86 @@
+# Supplement to the ENABLE lexicon.
+#
+# ENABLE (1997) is public domain and is our base list, but it predates two
+# things a family game runs into constantly:
+#   1. the modern official two-letter words (QI and ZA especially — the classic
+#      Q and Z dumps). Eleven of the 107 official twos are absent from ENABLE.
+#   2. post-1997 vocabulary (EMAIL, INTERNET, BLOG…).
+#
+# Lines starting with # are comments. One word per line, any case.
+# This file is baked into data/words.txt by scripts/build-dictionary.js.
+# For words your household simply decides to allow, edit data/house-words.txt
+# instead — that one is read live at boot, no rebuild needed.
+
+# --- official two-letter words missing from ENABLE, plus their plurals ---
+DA
+DAS
+EW
+FE
+FES
+GI
+GIS
+KI
+KIS
+OI
+OK
+OKS
+PO
+POS
+QI
+QIS
+TE
+TES
+ZA
+ZAS
+
+# --- post-1997 vocabulary now carried by the modern lexica ---
+EMAIL
+EMAILS
+EMAILED
+EMAILING
+INTERNET
+INTERNETS
+WEBSITE
+WEBSITES
+WEBCAM
+WEBCAMS
+WEBZINE
+WEBZINES
+BLOG
+BLOGS
+BLOGGED
+BLOGGING
+BLOGGER
+BLOGGERS
+PODCAST
+PODCASTS
+SELFIE
+SELFIES
+EMOJI
+EMOJIS
+HASHTAG
+HASHTAGS
+EMOTICON
+EMOTICONS
+MALWARE
+SPYWARE
+TEXTED
+TEXTING
+RETWEET
+RETWEETS
+RETWEETED
+RETWEETING
+UNFRIEND
+UNFRIENDS
+UNFRIENDED
+UNFRIENDING
+GEOCACHE
+GEOCACHES
+GEOCACHING
+QIGONG
+QIGONGS
+TWERK
+TWERKS
+TWERKED
+TWERKING
+HANGRY
