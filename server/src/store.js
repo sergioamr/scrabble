@@ -30,6 +30,16 @@ export function definitionsCollection() {
 }
 
 const games = new Map(); // code -> state (authoritative)
+
+// Games expire from Redis after TTL_SECONDS; drop them from memory too, or every
+// game ever created stays in this process until it restarts.
+setInterval(async () => {
+  for (const code of games.keys()) {
+    try {
+      if ((await redis.exists(gameKey(code))) !== 1) games.delete(code);
+    } catch { /* Redis down: try again next round */ }
+  }
+}, 60 * 60 * 1000).unref();
 const gameKey = (code) => `scrabble:game:${code}`;
 
 export async function getGame(code) {

@@ -26,6 +26,7 @@ let lexicon = new Set();   // the built-in lexicon
 let house = new Set();     // words this household has chosen to accept
 let sorted = [];           // same strings, sorted — the move generator walks this
 let ready = false;
+const MAX_HOUSE_WORDS = Number(process.env.MAX_HOUSE_WORDS) || 500;
 
 // The move generator narrows ranges over this array, so it must stay sorted and
 // must include any house words. The strings are shared with the Set, not copied.
@@ -55,6 +56,8 @@ export function addHouseWord(word) {
   const w = String(word || '').trim().toUpperCase();
   if (!/^[A-Z]{2,15}$/.test(w)) throw new Error('That does not look like a word.');
   if (isWord(w)) return { added: false, word: w };
+  // Anyone can reach this: keep the list (and the re-sort below) bounded
+  if (house.size >= MAX_HOUSE_WORDS) throw new Error('The house word list is full.');
   if (!fs.existsSync(HOUSE_FILE)) {
     fs.writeFileSync(HOUSE_FILE, '# Words this household accepts, beyond the built-in lexicon.\n# One per line. Added from the game when a challenge is overruled.\n');
   }

@@ -27,8 +27,11 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const DIST = path.resolve(__dirname, '../../web/dist');
 
 const app = express();
-app.use(cors());
-app.use(express.json());
+// Only our own site may call the API from a browser (CORS_ORIGIN, e.g. https://scrabble.engineer.blue).
+// Unset = same-origin only.
+const ORIGIN = process.env.CORS_ORIGIN ? process.env.CORS_ORIGIN.split(',').map((s) => s.trim()) : false;
+app.use(cors({ origin: ORIGIN }));
+app.use(express.json({ limit: '16kb' }));
 
 const api = express.Router();
 
@@ -110,7 +113,7 @@ if (fs.existsSync(DIST)) {
 }
 
 const server = http.createServer(app);
-const io = new Server(server, { cors: { origin: '*' } });
+const io = new Server(server, { cors: { origin: ORIGIN }, maxHttpBufferSize: 64 * 1024 });
 
 async function broadcastState(code) {
   const state = await getGame(code);
